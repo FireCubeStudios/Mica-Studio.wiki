@@ -1,3 +1,5 @@
+# ongoing blog posts
+
 This is the first of hopefully many "blog posts" detailing the journey of creating this code editor. Now you might be thinking why am i subjecting myself to this? Well I can't provide a good reason for you but for me I think hopefully this could be a learning experience to explore a implementing such a challenging project.
 
 My final goal for this code editor is to be vscode-like including support for extensions, debugging, terminal etc. This is probably not a feasible goal by myself but I like to aim high. My reasonable goal for v0 is to be able to open a folder, display the folder contents in a treeview, open a file in a new tab, sync the tabs and treeview selection, display a code file with syntax highlighting and some more.
