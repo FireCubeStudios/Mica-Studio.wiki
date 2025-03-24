@@ -1,4 +1,4 @@
-This is a blog about loading files in v0.
+This is the second blog post detailing the journey of creating my "Mica Studio" code editor. This post explores methods for searching files/folders in a folder. Then it goes on about the performance implications of TreeView in WinUI 3.
 
 ## The premise
 A core feature of Mica Studio is the ability to open a folder and display all files and folders in that folder on a TreeView. The contents of a folder are displayed in alphabetical order with all folders shown before all files. The [first blog](https://github.com/FireCubeStudios/Mica-Studio/wiki/Creating-a-code-editor-in-WinUI-3-for-fun-%231) goes a little bit over the current implementation but basically the TreeView displays a tree like data structure of nodes which can have child nodes. It is a given that folders can have child nodes consisting of files/folders meanwhile files are leaf nodes and can not contain any children for now.
@@ -94,4 +94,4 @@ It seemed instead the better course of action would be to render all files and f
 
 ### Designing this thing
 
-
+honestly this part is not done yet or ongoing and might be a seperate post
