@@ -1,4 +1,4 @@
-
+upcoming blog post about using F# in Mica Studio
 
 C#
 `
