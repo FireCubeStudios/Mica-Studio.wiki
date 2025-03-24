@@ -66,16 +66,28 @@ I decided to try the Win32 API directly with p/invoke calls to FindNextFileW and
 - To load System32: 59 ms
 - To load System32 while displaying to TreeView UI: 11302 ms
 
-## Observing a crucial mistake
+## Optimising the UI
 
 I could not find any other methods on iterating files/folders easily to try so it was now time to look into optimising the fastest method found which was the System.IO one. I took a closer look at the code by setting break points at each step to see how long they take and here were the results:
 - 7 ms - to call Directory.GetDirectories
-- 38 ms - to loop over files and add them to ObservableCollection
+- 38 ms - to loop over folders and add them to ObservableCollection
 - 9 ms - to call Directory.GetFiles
 - 4350 ms - to loop over files and add them to ObservableCollection
 
-with listview:
-- 5 ms
-- 13 ms
-- 5 ms
-- 114 ms
+Almost all of the time was taken in the UI updates which was quite shocking as I have loaded large amounts of items in lists before in WinUI apps yet it did not take seconds to load. After doing some research I found out that TreeView actually has some performance issues like no Virtualisation on non root nodes. I decided to try to load items but put them into a ListView instead. In my TreeView I used an ItemTemplateSelector to render folder items and file items differently and I did the same with the ListView too.
+
+The results with ListView timed with breakpoints:
+- 5 ms - to call Directory.GetDirectories
+- 13 ms - to loop over folders and add them to ObservableCollection
+- 5 ms - to call Directory.GetFiles
+- 114 ms - to loop over files and add them to ObservableCollection
+
+This was a MASSIVE performance improvement and visually i could also see the items loaded near instantaneously. I also timed it with the StopWatch class and it came to around 58ms to load items and display it in the UI. Simply switching from TreeView to ListView made loading items go from 4 seconds to 0.058 seconds.
+
+However switching to a ListView also means I lose a critical benefit of the TreeView which is the ability to display a hierarchical list with expanding and collapsing nodes that contain nested items. Instead an alternative I might have to do is to render a ListView in a ListView which might look bad. I could also somehow render all nested items in the ListView and use stylings to indent them.
+
+## Reimplementing TreeView
+
+I decided to try the ListView in ListView idea and see how it would look and perform
+
+
