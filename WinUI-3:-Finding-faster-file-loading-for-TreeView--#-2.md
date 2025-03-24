@@ -1,11 +1,11 @@
 This is the second blog post detailing the journey of creating my "Mica Studio" code editor. This post explores methods for searching files/folders in a folder. Then it goes on about the performance implications of TreeView in WinUI 3.
 
 ## The premise
-A core feature of Mica Studio is the ability to open a folder and display all files and folders in that folder on a TreeView. The contents of a folder are displayed in alphabetical order with all folders shown before all files. The [first blog](https://github.com/FireCubeStudios/Mica-Studio/wiki/Creating-a-code-editor-in-WinUI-3-for-fun-%231) goes a little bit over the current implementation but basically the TreeView displays a tree like data structure of nodes which can have child nodes. It is a given that folders can have child nodes consisting of files/folders meanwhile files are leaf nodes and can not contain any children for now.
+A core feature of Mica Studio is the ability to open a folder and display all files and folders in that folder on a TreeView. The contents of a folder are displayed in alphabetical order with all folders shown before all files. The [first blog](https://github.com/FireCubeStudios/Mica-Studio/wiki/Creating-a-code-editor-in-WinUI-3-for-fun-%231) goes a little bit over the current implementation but basically the TreeView displays a tree like data structure of nodes which can have child nodes. It is a given that folders can have child nodes consisting of files/folders meanwhile files are leaf nodes and can not contain any children for now. I want to figure out what is the fastest way to display files/folders in the TreeView when opening a folder.
 
-I want to figure out what is the fastest way to display files/folders in the TreeView when opening a folder. We do not concern ourselves with contents of sub folders. 
+![](https://github.com/FireCubeStudios/Mica-Studio/blob/master/Assets/Blog/2/code.png)
 
-The Mica Studio TreeView node contains file name, a corresponding string "path" and most importantly an ObservableCollection of children which we display with x:Bind. The class looking something like:
+The Mica Studio TreeView node contains file name, a corresponding string "path" and most importantly an ObservableCollection of children which we display with x:Bind. Our TreeView implements lazy loading so we only load the files/folders when a folder node is expanded. The class currently used looks something like:
 ```
 public partial class FolderNode : ObservableObject, IExplorerParentNode
 {
@@ -89,5 +89,7 @@ However switching to a ListView also means I lose a critical benefit of the Tree
 ## Reimplementing TreeView
 
 I decided to try the ListView in ListView idea and see how it would look and perform. The implementation was trivial and it looked good if you only open one folder but when nesting it quickly got out of hand. Furthermore the nested ListView actually seems to lose any performance gains. It seems virtualisation gets disabled if it is nested. 
+
+![](https://github.com/FireCubeStudios/Mica-Studio/blob/master/Assets/Blog/2/nested-listview.png)
 
 It seemed to me that the better course of action would be to render all files and folders including nested sub directories all in one ListView bound to a single ObservableCollection. This will hopefully keep the performance gains of Virtualisation and I could easier styling by only having one ListView. This of course needs a good way to manage everything in one ObservableCollection which would be quite a challenge to implement. Due to this I have decided to write an upcoming blog post dedicated to this custom high performance TreeView recreation designed for Mica Studio which will also have some additional features the current TreeView does not have.
