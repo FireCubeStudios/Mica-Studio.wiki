@@ -90,8 +90,4 @@ However switching to a ListView also means I lose a critical benefit of the Tree
 
 I decided to try the ListView in ListView idea and see how it would look and perform. The implementation was trivial and it looked good if you only open one folder but when nesting it quickly got out of hand. Furthermore the nested ListView actually seems to lose any performance gains. It seems virtualisation gets disabled if it is nested. 
 
-It seemed instead the better course of action would be to render all files and folders including nested sub directories all in one ListView bound to a single ObservableCollection. This will hopefully keep the performance gains of Virtualisation and I could easier styling by only having one ListView. This of course needs a good way to manage everything in one ObservableCollection which would be quite a challenge to implement
-
-### Designing this thing
-
-honestly this part is not done yet or ongoing and might be a seperate post
+It seemed to me that the better course of action would be to render all files and folders including nested sub directories all in one ListView bound to a single ObservableCollection. This will hopefully keep the performance gains of Virtualisation and I could easier styling by only having one ListView. This of course needs a good way to manage everything in one ObservableCollection which would be quite a challenge to implement. Due to this I have decided to write an upcoming blog post dedicated to this custom high performance TreeView recreation designed for Mica Studio which will also have some additional features the current TreeView does not have.
